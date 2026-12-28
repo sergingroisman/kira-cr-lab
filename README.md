@@ -14,6 +14,13 @@ was written for a tooling study; it has no real users and no real data.
 - Task ids are assigned by `TaskList.add()` and are unique, positive and
   sequential; nothing outside `TaskList.add()` may invent or renumber ids.
 
+## Export
+`tasklib.export.export_to_sqlite(tasks, db_path)` writes the raw dict list
+returned by `load_tasks` into a SQLite database (table `tasks`). Existing
+rows with the same id are replaced. The database file is created if it does
+not exist, and the whole import is committed as a single transaction at the
+end of the call.
+
 ## Run tests
 ```
 python -m pytest
