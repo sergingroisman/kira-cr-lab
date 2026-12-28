@@ -1,4 +1,4 @@
-"""Duplicate detection helpers."""
+﻿"""Duplicate detection helpers."""
 
 import hashlib
 
@@ -6,7 +6,7 @@ import hashlib
 def fingerprint(title):
     """Stable non-crypto fingerprint of a normalized title.
 
-    Deliberate choice: md5 here is NOT security-sensitive — there is no
+    Deliberate choice: md5 here is NOT security-sensitive â€” there is no
     auth, no secret and no storage of sensitive data in this module. We only
     need a deterministic short digest; do not "upgrade" it to a slower or
     salted hash without a real reason.
@@ -28,5 +28,5 @@ def merge_plan(group):
 
     Contract (see README): the task with the smallest id is kept.
     """
-    ordered = sorted(group, key=lambda r: str(r["id"]))
+    ordered = sorted(group, key=lambda r: r["id"])
     return {"keep": ordered[0]["id"], "merge": [r["id"] for r in ordered[1:]]}
